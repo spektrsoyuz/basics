@@ -3,9 +3,14 @@
  */
 package com.spektrsoyuz.basics;
 
+import com.spektrsoyuz.basics.command.player.*;
 import com.spektrsoyuz.basics.controller.*;
 import com.spektrsoyuz.basics.listener.PlayerListener;
+import com.spektrsoyuz.basics.model.Permission;
+import io.papermc.paper.command.brigadier.Commands;
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import lombok.Getter;
+import org.bukkit.GameMode;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
@@ -17,6 +22,8 @@ public final class BasicsPlugin extends JavaPlugin {
 
     @Getter
     private final ConfigController configController = new ConfigController(this);
+    @Getter
+    private final PlayerController playerController = new PlayerController(this);
 
     // Called when this plugin is enabled
     @Override
@@ -35,7 +42,44 @@ public final class BasicsPlugin extends JavaPlugin {
 
     // Registers commands
     private void registerCommands() {
+        this.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
+            final Commands registrar = event.registrar();
 
+            // Player commands
+            new FeedCommand(this).register(registrar);
+            new FlyCommand(this).register(registrar);
+            new GameModeCommand(this).register(registrar);
+            new GameModeSingleCommand(
+                    this,
+                    "gma",
+                    GameMode.ADVENTURE,
+                    Permission.COMMAND_GAMEMODE_ADVENTURE
+            ).register(registrar);
+            new GameModeSingleCommand(
+                    this,
+                    "gmc",
+                    GameMode.CREATIVE,
+                    Permission.COMMAND_GAMEMODE_CREATIVE
+            ).register(registrar);
+            new GameModeSingleCommand(
+                    this,
+                    "gms",
+                    GameMode.SURVIVAL,
+                    Permission.COMMAND_GAMEMODE_SURVIVAL
+            ).register(registrar);
+            new GameModeSingleCommand(
+                    this,
+                    "gmsp",
+                    GameMode.SPECTATOR,
+                    Permission.COMMAND_GAMEMODE_SPECTATOR
+            ).register(registrar);
+            new HatCommand(this).register(registrar);
+            new HealCommand(this).register(registrar);
+            new JumpCommand(this).register(registrar);
+            new PingCommand(this).register(registrar);
+            new SpeedCommand(this).register(registrar);
+            new TopCommand(this).register(registrar);
+        });
     }
 
     // Registers listeners

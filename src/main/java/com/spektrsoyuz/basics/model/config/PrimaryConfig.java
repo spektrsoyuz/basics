@@ -25,7 +25,7 @@ public class PrimaryConfig extends Config {
     private boolean debug = false;
 
     @Comment("Command prefix for localized messages")
-    private String prefix = "<color:#f6bd60>Economy</color> <white>»</white>";
+    private String prefix = "<color:#f6bd60>Basics</color> <white>»</white>";
 
     @Comment("Database configuration")
     private DatabaseConfig database = new DatabaseConfig();
