@@ -3,6 +3,7 @@ import net.minecrell.pluginyml.paper.PaperPluginDescription
 
 plugins {
     id("java")
+    id("maven-publish")
     alias(libs.plugins.shadow)
     alias(libs.plugins.lombok)
     alias(libs.plugins.plugin.yml.paper)
@@ -89,5 +90,39 @@ paper {
 
     permissions {
 
+    }
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("maven") {
+            from(components["java"])
+
+            artifactId = providers.gradleProperty("artifactId").get()
+        }
+    }
+
+    repositories {
+        maven {
+            name = "SpektrSoyuz"
+
+            val releasesUrl = uri("https://repo.spektrsoyuz.com/releases")
+            val snapshotsUrl = uri("https://repo.spektrsoyuz.com/snapshots")
+
+            url = if (version.toString().endsWith("-SNAPSHOT")) snapshotsUrl else releasesUrl
+
+            credentials {
+                username = providers.gradleProperty("repositoryUser")
+                    .orElse(providers.environmentVariable("REPOSITORY_USER"))
+                    .orNull
+                password = providers.gradleProperty("repositoryToken")
+                    .orElse(providers.environmentVariable("REPOSITORY_TOKEN"))
+                    .orNull
+            }
+
+            authentication {
+                create<BasicAuthentication>("basic")
+            }
+        }
     }
 }
