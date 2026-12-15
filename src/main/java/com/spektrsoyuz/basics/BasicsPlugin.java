@@ -74,6 +74,7 @@ public final class BasicsPlugin extends JavaPlugin {
             ).register(registrar);
             new HealCommand(this).register(registrar);
             new PingCommand(this).register(registrar);
+            new SpeedCommand(this).register(registrar);
         });
     }
 
