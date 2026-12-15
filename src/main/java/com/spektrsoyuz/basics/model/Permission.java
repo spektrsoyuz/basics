@@ -26,9 +26,11 @@ public enum Permission {
     COMMAND_HAT("basics.command.hat"),
     COMMAND_HEAL_OTHER("basics.command.heal.other"),
     COMMAND_HEAL("basics.command.heal"),
+    COMMAND_JUMP("basics.command.jump"),
     COMMAND_PING_OTHER("basics.command.ping.other"),
     COMMAND_PING("basics.command.ping"),
-    COMMAND_SPEED("basics.command.speed");
+    COMMAND_SPEED("basics.command.speed"),
+    COMMAND_TOP("basics.command.top");
 
     final String node;
 
