@@ -7,7 +7,6 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.spektrsoyuz.basics.BasicsPlugin;
-import com.spektrsoyuz.basics.Constants;
 import com.spektrsoyuz.basics.command.suggestion.PlayerSuggestionProvider;
 import com.spektrsoyuz.basics.model.Permission;
 import com.spektrsoyuz.basics.utils.CommandUtils;
@@ -55,13 +54,13 @@ public final class FlyCommand {
             return 0;
         }
 
-        return this.toggleFlight(source.getSender(), player);
+        return this.execute(source.getSender(), player);
     }
 
     // Executes the command for a target
     private int executeOther(final CommandContext<CommandSourceStack> ctx) {
         final CommandSender sender = ctx.getSource().getSender();
-        final Locale senderLocale = this.resolveLocale(sender);
+        final Locale senderLocale = CommandUtils.resolveLocale(sender);
 
         // Resolve target player
         final Player target = CommandUtils.getPlayerTarget(this.plugin, ctx, senderLocale, "player");
@@ -69,12 +68,12 @@ public final class FlyCommand {
             return 0;
         }
 
-        return this.toggleFlight(sender, target);
+        return this.execute(sender, target);
     }
 
-    // Helper method to toggle flight
-    private int toggleFlight(final CommandSender sender,
-                             final Player target) {
+    // Executes the command
+    private int execute(final CommandSender sender,
+                        final Player target) {
         // Toggle flight
         target.setAllowFlight(!(target.getAllowFlight()));
         target.setFlying(target.getAllowFlight());
@@ -95,21 +94,14 @@ public final class FlyCommand {
             final String senderKey = targetKey + "-other";
 
             sender.sendMessage(this.plugin.getConfigController().getMessages().getComponent(
-                    this.resolveLocale(sender),
+                    CommandUtils.resolveLocale(sender),
                     senderKey,
                     FormatUtils.UNRESTRICTED,
-                    Placeholder.parsed("target", target.getName())
+                    Placeholder.parsed("player", target.getName())
             ));
         }
 
         return Command.SINGLE_SUCCESS;
-    }
-
-    // Resolve locale for the sender
-    private Locale resolveLocale(final CommandSender sender) {
-        return sender instanceof Player player
-                ? player.locale()
-                : Constants.DEFAULT_LOCALE;
     }
 
 }

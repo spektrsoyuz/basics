@@ -3,7 +3,7 @@
  */
 package com.spektrsoyuz.basics;
 
-import com.spektrsoyuz.basics.command.player.FlyCommand;
+import com.spektrsoyuz.basics.command.player.*;
 import com.spektrsoyuz.basics.controller.*;
 import com.spektrsoyuz.basics.listener.PlayerListener;
 import io.papermc.paper.command.brigadier.Commands;
@@ -43,6 +43,7 @@ public final class BasicsPlugin extends JavaPlugin {
 
             // Player commands
             new FlyCommand(this).register(registrar);
+            new PingCommand(this).register(registrar);
         });
     }
 

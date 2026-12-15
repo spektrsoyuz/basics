@@ -48,6 +48,7 @@ public final class PlayerListener implements Listener {
             // Player has joined before
             if (serverConfig.customJoinMessage()) {
                 // Send custom join message
+                event.joinMessage(null);
                 this.broadcastPlayerMessage("server.player.join-message", player);
             }
         }
@@ -61,6 +62,7 @@ public final class PlayerListener implements Listener {
 
         if (serverConfig.customQuitMessage()) {
             // Send custom quit message
+            event.quitMessage(null);
             this.broadcastPlayerMessage("server.player.quit-message", player);
         }
     }

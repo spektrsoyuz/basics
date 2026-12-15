@@ -5,6 +5,7 @@ package com.spektrsoyuz.basics.utils;
 
 import com.mojang.brigadier.context.CommandContext;
 import com.spektrsoyuz.basics.BasicsPlugin;
+import com.spektrsoyuz.basics.Constants;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -18,6 +19,13 @@ import java.util.Locale;
  * @since 1.0.0
  */
 public final class CommandUtils {
+
+    // Resolves the locale for a sender
+    public static Locale resolveLocale(final CommandSender sender) {
+        return sender instanceof Player player
+                ? player.locale()
+                : Constants.DEFAULT_LOCALE;
+    }
 
     // Returns a Player sender
     public static Player getPlayerSender(final BasicsPlugin plugin,

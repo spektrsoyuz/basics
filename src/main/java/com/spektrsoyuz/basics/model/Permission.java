@@ -14,7 +14,9 @@ public enum Permission {
 
     // Command permissions
     COMMAND_FLY_OTHER("basics.command.fly.other"),
-    COMMAND_FLY("basics.command.fly");
+    COMMAND_FLY("basics.command.fly"),
+    COMMAND_PING_OTHER("basics.command.ping.other"),
+    COMMAND_PING("basics.command.ping");
 
     final String node;
 
