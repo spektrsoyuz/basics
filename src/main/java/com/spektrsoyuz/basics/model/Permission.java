@@ -15,6 +15,12 @@ public enum Permission {
     // Command permissions
     COMMAND_FLY_OTHER("basics.command.fly.other"),
     COMMAND_FLY("basics.command.fly"),
+    COMMAND_GAMEMODE_ADVENTURE("basics.command.gamemode.adventure"),
+    COMMAND_GAMEMODE_CREATIVE("basics.command.gamemode.creative"),
+    COMMAND_GAMEMODE_SURVIVAL("basics.command.gamemode.survival"),
+    COMMAND_GAMEMODE_SPECTATOR("basics.command.gamemode.spectator"),
+    COMMAND_GAMEMODE_OTHER("basics.command.gamemode.other"),
+    COMMAND_GAMEMODE("basics.command.gamemode"),
     COMMAND_HEAL_OTHER("basics.command.heal.other"),
     COMMAND_HEAL("basics.command.heal"),
     COMMAND_PING_OTHER("basics.command.ping.other"),
