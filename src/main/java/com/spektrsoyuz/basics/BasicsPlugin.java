@@ -43,6 +43,7 @@ public final class BasicsPlugin extends JavaPlugin {
 
             // Player commands
             new FlyCommand(this).register(registrar);
+            new HealCommand(this).register(registrar);
             new PingCommand(this).register(registrar);
         });
     }

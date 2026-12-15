@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2026 Astral Echoes. All rights reserved.
+ * Copyright (c) 2026 SpektrSoyuz. All rights reserved.
  */
 package com.spektrsoyuz.basics.command.player;
 
