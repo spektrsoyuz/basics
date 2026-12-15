@@ -46,6 +46,7 @@ public final class BasicsPlugin extends JavaPlugin {
             final Commands registrar = event.registrar();
 
             // Player commands
+            new FeedCommand(this).register(registrar);
             new FlyCommand(this).register(registrar);
             new GameModeCommand(this).register(registrar);
             new GameModeSingleCommand(

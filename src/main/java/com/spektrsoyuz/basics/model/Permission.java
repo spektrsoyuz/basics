@@ -13,6 +13,8 @@ import org.bukkit.permissions.Permissible;
 public enum Permission {
 
     // Command permissions
+    COMMAND_FEED_OTHER("basics.command.feed.other"),
+    COMMAND_FEED("basics.command.feed"),
     COMMAND_FLY_OTHER("basics.command.fly.other"),
     COMMAND_FLY("basics.command.fly"),
     COMMAND_GAMEMODE_ADVENTURE("basics.command.gamemode.adventure"),
