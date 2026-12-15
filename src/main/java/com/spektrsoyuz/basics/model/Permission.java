@@ -13,7 +13,8 @@ import org.bukkit.permissions.Permissible;
 public enum Permission {
 
     // Command permissions
-    COMMAND_EXAMPLE("basics.command.example");
+    COMMAND_FLY_OTHER("basics.command.fly.other"),
+    COMMAND_FLY("basics.command.fly");
 
     final String node;
 

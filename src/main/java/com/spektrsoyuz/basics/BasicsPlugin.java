@@ -3,8 +3,11 @@
  */
 package com.spektrsoyuz.basics;
 
+import com.spektrsoyuz.basics.command.player.FlyCommand;
 import com.spektrsoyuz.basics.controller.*;
 import com.spektrsoyuz.basics.listener.PlayerListener;
+import io.papermc.paper.command.brigadier.Commands;
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import lombok.Getter;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -35,7 +38,12 @@ public final class BasicsPlugin extends JavaPlugin {
 
     // Registers commands
     private void registerCommands() {
+        this.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
+            final Commands registrar = event.registrar();
 
+            // Player commands
+            new FlyCommand(this).register(registrar);
+        });
     }
 
     // Registers listeners

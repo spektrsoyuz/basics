@@ -4,6 +4,7 @@
 package com.spektrsoyuz.basics.listener;
 
 import com.spektrsoyuz.basics.BasicsPlugin;
+import com.spektrsoyuz.basics.Constants;
 import com.spektrsoyuz.basics.utils.FormatUtils;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.Component;
@@ -13,6 +14,8 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+
+import java.util.Locale;
 
 /**
  * Listener class for Player events.
@@ -33,30 +36,19 @@ public final class PlayerListener implements Listener {
     @EventHandler
     public void onJoin(final PlayerJoinEvent event) {
         final Player player = event.getPlayer();
+        final var serverConfig = this.plugin.getConfigController().getPrimaryConfig().server();
 
         if (!(player.hasPlayedBefore())) {
             // Player has not played before
-            if (this.plugin.getConfigController().getPrimaryConfig().server().customFirstTimeJoinMessage()) {
+            if (serverConfig.customFirstTimeJoinMessage()) {
                 // Send custom first-time join message
-                final Component welcomeMessage = this.plugin.getConfigController().getMessages().getComponent(
-                        "server.player-join",
-                        FormatUtils.UNRESTRICTED,
-                        Placeholder.parsed("name", player.getName())
-                );
-
-                this.plugin.getServer().forEachAudience(audience -> audience.sendMessage(welcomeMessage));
+                this.broadcastPlayerMessage("server.player.join-message", player);
             }
         } else {
             // Player has joined before
-            if (this.plugin.getConfigController().getPrimaryConfig().server().customJoinMessage()) {
+            if (serverConfig.customJoinMessage()) {
                 // Send custom join message
-                final Component joinMessage = this.plugin.getConfigController().getMessages().getComponent(
-                        "server.player-welcome-message",
-                        FormatUtils.UNRESTRICTED,
-                        Placeholder.parsed("name", player.getName())
-                );
-
-                this.plugin.getServer().forEachAudience(audience -> audience.sendMessage(joinMessage));
+                this.broadcastPlayerMessage("server.player.join-message", player);
             }
         }
     }
@@ -65,17 +57,34 @@ public final class PlayerListener implements Listener {
     @EventHandler
     public void onQuit(final PlayerQuitEvent event) {
         final Player player = event.getPlayer();
+        final var serverConfig = this.plugin.getConfigController().getPrimaryConfig().server();
 
-        if (this.plugin.getConfigController().getPrimaryConfig().server().customQuitMessage()) {
+        if (serverConfig.customQuitMessage()) {
             // Send custom quit message
-            final Component quitMessage = this.plugin.getConfigController().getMessages().getComponent(
-                    "server.player-quit",
+            this.broadcastPlayerMessage("server.player.quit-message", player);
+        }
+    }
+
+    // Sends a player message to all audiences
+    private void broadcastPlayerMessage(final String translationKey,
+                                        final Player player) {
+
+
+        this.plugin.getServer().forEachAudience(audience -> {
+            final Locale locale = audience instanceof Player audiencePlayer
+                    ? audiencePlayer.locale()
+                    : Constants.DEFAULT_LOCALE;
+
+            final Component message = this.plugin.getConfigController().getMessages().getComponent(
+                    locale,
+                    translationKey,
                     FormatUtils.UNRESTRICTED,
                     Placeholder.parsed("name", player.getName())
             );
 
-            this.plugin.getServer().forEachAudience(audience -> audience.sendMessage(quitMessage));
-        }
+            // Send the message to the audience
+            audience.sendMessage(message);
+        });
     }
 
 }
