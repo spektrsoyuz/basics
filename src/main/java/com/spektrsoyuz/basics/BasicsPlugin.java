@@ -73,6 +73,7 @@ public final class BasicsPlugin extends JavaPlugin {
                     GameMode.SPECTATOR,
                     Permission.COMMAND_GAMEMODE_SPECTATOR
             ).register(registrar);
+            new HatCommand(this).register(registrar);
             new HealCommand(this).register(registrar);
             new PingCommand(this).register(registrar);
             new SpeedCommand(this).register(registrar);

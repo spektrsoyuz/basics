@@ -23,6 +23,7 @@ public enum Permission {
     COMMAND_GAMEMODE_SPECTATOR("basics.command.gamemode.spectator"),
     COMMAND_GAMEMODE_OTHER("basics.command.gamemode.other"),
     COMMAND_GAMEMODE("basics.command.gamemode"),
+    COMMAND_HAT("basics.command.hat"),
     COMMAND_HEAL_OTHER("basics.command.heal.other"),
     COMMAND_HEAL("basics.command.heal"),
     COMMAND_PING_OTHER("basics.command.ping.other"),
