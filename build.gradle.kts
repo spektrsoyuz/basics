@@ -59,17 +59,16 @@ java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(25))
 }
 
-tasks.named<Test>("test") {
-    useJUnitPlatform()
-    dependsOn("generatePaperPluginDescription")
-    jvmArgs("-Xshare:off")
-
-    maxHeapSize = "1G"
-}
-
 tasks {
     generatePaperPluginDescription {
         useDefaultCentralProxy()
+    }
+    test {
+        useJUnitPlatform()
+        dependsOn("generatePaperPluginDescription")
+        jvmArgs("-Xshare:off")
+
+        maxHeapSize = "1G"
     }
 }
 
@@ -78,7 +77,7 @@ paper {
     version = project.version.toString()
     main = "com.spektrsoyuz.basics.BasicsPlugin"
     description = "A lightweight essential commands plugin"
-    apiVersion = "26.3"
+    apiVersion = "26.4"
     website = "https://spektrsoyuz.com"
     authors = listOf("SpektrSoyuz")
     foliaSupported = true
