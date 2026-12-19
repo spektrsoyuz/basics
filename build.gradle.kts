@@ -3,8 +3,6 @@ import net.minecrell.pluginyml.paper.PaperPluginDescription
 
 plugins {
     id("java")
-    id("maven-publish")
-    alias(libs.plugins.shadow)
     alias(libs.plugins.lombok)
     alias(libs.plugins.plugin.yml.paper)
 }
@@ -38,16 +36,21 @@ repositories {
 
 dependencies {
     // Library dependencies
-    implementation(libs.config.adapter)
-    implementation(libs.configurate.hocon)
-    implementation(libs.hikaricp)
-    implementation(libs.bundles.jdbi)
+    paperLibrary(libs.config.adapter)
+    paperLibrary(libs.configurate.hocon)
+    paperLibrary(libs.hikaricp)
+    paperLibrary(libs.bundles.jdbi)
 
     compileOnly(libs.paper.api)
 
+    // Test dependencies
     testImplementation(libs.junit.jupiter)
     testImplementation(libs.mockito.core)
     testImplementation(libs.paper.api)
+    testImplementation(libs.config.adapter)
+    testImplementation(libs.configurate.hocon)
+    testImplementation(libs.hikaricp)
+    testImplementation(libs.bundles.jdbi)
 
     testRuntimeOnly(libs.junit.platform.launcher)
 }
@@ -58,19 +61,15 @@ java {
 
 tasks.named<Test>("test") {
     useJUnitPlatform()
+    dependsOn("generatePaperPluginDescription")
     jvmArgs("-Xshare:off")
 
     maxHeapSize = "1G"
 }
 
 tasks {
-    build {
-        dependsOn(shadowJar)
-    }
-    shadowJar {
-        archiveClassifier.set("")
-        archiveBaseName.set("basics")
-        minimize()
+    generatePaperPluginDescription {
+        useDefaultCentralProxy()
     }
 }
 
@@ -83,6 +82,8 @@ paper {
     website = "https://spektrsoyuz.com"
     authors = listOf("SpektrSoyuz")
     foliaSupported = true
+    loader = "com.spektrsoyuz.basics.BasicsPluginLoader"
+    generateLibrariesJson = true
 
     serverDependencies {
 
@@ -90,39 +91,5 @@ paper {
 
     permissions {
 
-    }
-}
-
-publishing {
-    publications {
-        create<MavenPublication>("maven") {
-            from(components["java"])
-
-            artifactId = providers.gradleProperty("artifactId").get()
-        }
-    }
-
-    repositories {
-        maven {
-            name = "SpektrSoyuz"
-
-            val releasesUrl = uri("https://repo.spektrsoyuz.com/releases")
-            val snapshotsUrl = uri("https://repo.spektrsoyuz.com/snapshots")
-
-            url = if (version.toString().endsWith("-SNAPSHOT")) snapshotsUrl else releasesUrl
-
-            credentials {
-                username = providers.gradleProperty("repositoryUser")
-                    .orElse(providers.environmentVariable("REPOSITORY_USER"))
-                    .orNull
-                password = providers.gradleProperty("repositoryToken")
-                    .orElse(providers.environmentVariable("REPOSITORY_TOKEN"))
-                    .orNull
-            }
-
-            authentication {
-                create<BasicAuthentication>("basic")
-            }
-        }
     }
 }
