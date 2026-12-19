@@ -3,6 +3,7 @@
  */
 package com.spektrsoyuz.basics;
 
+import com.spektrsoyuz.basics.command.item.RenameCommand;
 import com.spektrsoyuz.basics.command.player.*;
 import com.spektrsoyuz.basics.controller.*;
 import com.spektrsoyuz.basics.listener.PlayerListener;
@@ -44,6 +45,9 @@ public final class BasicsPlugin extends JavaPlugin {
     private void registerCommands() {
         this.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
             final Commands registrar = event.registrar();
+
+            // Item commands
+            new RenameCommand(this).register(registrar);
 
             // Player commands
             new FeedCommand(this).register(registrar);

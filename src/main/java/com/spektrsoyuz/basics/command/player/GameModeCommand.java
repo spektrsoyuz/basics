@@ -53,12 +53,12 @@ public final class GameModeCommand {
                         .requires(s -> Permission.COMMAND_GAMEMODE_OTHER.has(s.getSender()))
                         .suggests(new PlayerSuggestionProvider(this.plugin, false))
                         .executes(ctx -> this.executeOther(ctx, gameMode)))
-                .executes(ctx -> this.execute(ctx, gameMode));
+                .executes(ctx -> this.executeSelf(ctx, gameMode));
     }
 
     // Executes the command
-    private int execute(final CommandContext<CommandSourceStack> ctx,
-                        final GameMode gameMode) {
+    private int executeSelf(final CommandContext<CommandSourceStack> ctx,
+                            final GameMode gameMode) {
         final Player player = CommandUtils.getPlayerSender(this.plugin, ctx.getSource());
         if (player == null) return 0;
 
