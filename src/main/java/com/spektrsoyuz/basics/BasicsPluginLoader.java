@@ -41,7 +41,9 @@ public final class BasicsPluginLoader implements PluginLoader {
 
         // Honor the server's configured Maven Central mirror
         resolver.addRepository(new RemoteRepository.Builder(
-                "central", "default", MavenLibraryResolver.MAVEN_CENTRAL_DEFAULT_MIRROR
+                "central",
+                "default",
+                MavenLibraryResolver.MAVEN_CENTRAL_DEFAULT_MIRROR
         ).build());
 
         for (final Map.Entry<String, JsonElement> repository : repositories.entrySet()) {
@@ -76,7 +78,7 @@ public final class BasicsPluginLoader implements PluginLoader {
         }
 
         try (final InputStream stream = librariesStream;
-             InputStreamReader reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
+             final InputStreamReader reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
             return JsonParser.parseReader(reader).getAsJsonObject();
         } catch (final IOException exception) {
             throw new IllegalStateException("Unable to read " + LIBRARIES_FILE, exception);

@@ -13,6 +13,7 @@ import org.bukkit.permissions.Permissible;
 public enum Permission {
 
     // Item command permissions
+    COMMAND_PLAYER_HEAD("basics.command.player-head"),
     COMMAND_RECOLOR("basics.command.recolor"),
     COMMAND_RENAME("basics.command.rename"),
 
