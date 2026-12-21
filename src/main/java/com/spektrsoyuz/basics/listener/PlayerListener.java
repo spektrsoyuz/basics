@@ -5,7 +5,7 @@ package com.spektrsoyuz.basics.listener;
 
 import com.spektrsoyuz.basics.BasicsPlugin;
 import com.spektrsoyuz.basics.Constants;
-import com.spektrsoyuz.basics.utils.FormatUtils;
+import com.spektrsoyuz.basics.util.FormatUtils;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
@@ -36,7 +36,7 @@ public final class PlayerListener implements Listener {
     @EventHandler
     public void onJoin(final PlayerJoinEvent event) {
         final Player player = event.getPlayer();
-        final var serverConfig = this.plugin.getConfigController().getPrimaryConfig().server();
+        final var serverConfig = this.plugin.getConfigManager().getPrimaryConfig().server();
 
         if (!(player.hasPlayedBefore())) {
             // Player has not played before
@@ -58,7 +58,7 @@ public final class PlayerListener implements Listener {
     @EventHandler
     public void onQuit(final PlayerQuitEvent event) {
         final Player player = event.getPlayer();
-        final var serverConfig = this.plugin.getConfigController().getPrimaryConfig().server();
+        final var serverConfig = this.plugin.getConfigManager().getPrimaryConfig().server();
 
         if (serverConfig.customQuitMessage()) {
             // Send custom quit message
@@ -77,7 +77,7 @@ public final class PlayerListener implements Listener {
                     ? audiencePlayer.locale()
                     : Constants.DEFAULT_LOCALE;
 
-            final Component message = this.plugin.getConfigController().getMessages().getComponent(
+            final Component message = this.plugin.getConfigManager().getMessages().getComponent(
                     locale,
                     translationKey,
                     FormatUtils.UNRESTRICTED,

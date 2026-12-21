@@ -1,7 +1,7 @@
 /**
  * Copyright (c) 2026 SpektrSoyuz. All rights reserved.
  */
-package com.spektrsoyuz.basics.model;
+package com.spektrsoyuz.basics.util;
 
 import org.bukkit.permissions.Permissible;
 

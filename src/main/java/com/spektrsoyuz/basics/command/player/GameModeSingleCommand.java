@@ -8,8 +8,8 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.spektrsoyuz.basics.BasicsPlugin;
 import com.spektrsoyuz.basics.command.suggestion.PlayerSuggestionProvider;
-import com.spektrsoyuz.basics.model.Permission;
-import com.spektrsoyuz.basics.utils.CommandUtils;
+import com.spektrsoyuz.basics.util.Permission;
+import com.spektrsoyuz.basics.util.CommandUtils;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import lombok.RequiredArgsConstructor;
@@ -52,7 +52,7 @@ public final class GameModeSingleCommand {
         if (player == null) return 0;
 
         // Set player gamemode
-        this.plugin.getPlayerController().setGameMode(player, player, this.gameMode, player.locale());
+        this.plugin.getPlayerManager().setGameMode(player, player, this.gameMode, player.locale());
 
         return Command.SINGLE_SUCCESS;
     }
@@ -66,7 +66,7 @@ public final class GameModeSingleCommand {
         if (targetPlayer == null) return 0;
 
         // Set target player gamemode
-        this.plugin.getPlayerController().setGameMode(sender, targetPlayer, this.gameMode, senderLocale);
+        this.plugin.getPlayerManager().setGameMode(sender, targetPlayer, this.gameMode, senderLocale);
 
         return Command.SINGLE_SUCCESS;
     }
