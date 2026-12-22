@@ -48,12 +48,14 @@ public final class BasicsPlugin extends JavaPlugin {
             final Commands registrar = event.registrar();
 
             // Item commands
+            new EnchantCommand(this).register(registrar);
             new ItemCommand(this).register(registrar);
             new PlayerHeadCommand(this).register(registrar);
             new RecolorCommand(this).register(registrar);
             new RenameCommand(this).register(registrar);
             new RepairCommand(this).register(registrar);
             new UnbreakableCommand(this).register(registrar);
+            new UnenchantCommand(this).register(registrar);
 
             // Player commands
             new FeedCommand(this).register(registrar);

@@ -13,12 +13,14 @@ import org.bukkit.permissions.Permissible;
 public enum Permission {
 
     // Item command permissions
+    COMMAND_ENCHANT("basics.command.enchant"),
     COMMAND_ITEM("basics.command.item"),
     COMMAND_PLAYER_HEAD("basics.command.player-head"),
     COMMAND_RECOLOR("basics.command.recolor"),
     COMMAND_RENAME("basics.command.rename"),
     COMMAND_REPAIR("basics.command.repair"),
     COMMAND_UNBREAKABLE("basics.command.unbreakable"),
+    COMMAND_UNENCHANT("basics.command.unenchant"),
 
     // Player command permissions
     COMMAND_FEED_OTHER("basics.command.feed.other"),
