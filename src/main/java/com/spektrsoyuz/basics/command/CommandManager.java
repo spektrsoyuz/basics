@@ -119,6 +119,7 @@ public final class CommandManager {
     private void registerItemCommands(final Commands registrar) {
         new EnchantCommand(this.plugin).register(registrar);
         new ItemCommand(this.plugin).register(registrar);
+        new LoreCommand(this.plugin).register(registrar);
         new PlayerHeadCommand(this.plugin).register(registrar);
         new RecolorCommand(this.plugin).register(registrar);
         new RenameCommand(this.plugin).register(registrar);
