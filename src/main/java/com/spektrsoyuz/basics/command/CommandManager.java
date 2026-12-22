@@ -4,6 +4,7 @@
 package com.spektrsoyuz.basics.command;
 
 import com.spektrsoyuz.basics.BasicsPlugin;
+import com.spektrsoyuz.basics.command.fawe.ReplaceBlockCommand;
 import com.spektrsoyuz.basics.command.inventory.GenericInventoryCommand;
 import com.spektrsoyuz.basics.command.item.*;
 import com.spektrsoyuz.basics.command.player.*;
@@ -32,6 +33,13 @@ public final class CommandManager {
     public void registerCommands() {
         this.plugin.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
             final Commands registrar = event.registrar();
+
+            // FAWE commands
+            if (this.plugin.getServer().getPluginManager().isPluginEnabled("FastAsyncWorldEdit")) {
+                this.plugin.getComponentLogger().info("FastAsyncWorldEdit is enabled, registering FAWE commands");
+
+                new ReplaceBlockCommand(this.plugin).register(registrar);
+            }
 
             this.registerInventoryCommands(registrar);
             this.registerItemCommands(registrar);

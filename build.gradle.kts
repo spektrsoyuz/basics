@@ -30,8 +30,9 @@ repositories {
     }
     maven {
         name = "reposilite"
-        url = uri("https://repo.spektrsoyuz.com/releases")
+        url = uri("https://repo.spektrsoyuz.com/releases/")
     }
+    maven("https://maven.enginehub.org/repo/")
 }
 
 dependencies {
@@ -42,6 +43,10 @@ dependencies {
     paperLibrary(libs.bundles.jdbi)
 
     compileOnly(libs.paper.api)
+
+    // Plugin dependencies
+    implementation(platform(libs.intellectualsites.bom))
+    compileOnly(libs.bundles.fawe)
 
     // Test dependencies
     testImplementation(libs.junit.jupiter)
@@ -85,7 +90,17 @@ paper {
     generateLibrariesJson = true
 
     serverDependencies {
-
+        // Optional dependencies
+        register("Vault") {
+            load = PaperPluginDescription.RelativeLoadOrder.AFTER
+            required = false
+            joinClasspath = true
+        }
+        register("FastAsyncWorldEdit") {
+            load = PaperPluginDescription.RelativeLoadOrder.AFTER
+            required = false
+            joinClasspath = true
+        }
     }
 
     permissions {
