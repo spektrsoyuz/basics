@@ -43,6 +43,8 @@ public class PrimaryConfig extends Config {
 
     private SpawnConfig spawn = new SpawnConfig();
 
+    private TeleportConfig teleport = new TeleportConfig();
+
     /**
      * Returns the default locale for localized messages.
      *
@@ -148,6 +150,20 @@ public class PrimaryConfig extends Config {
 
         @Comment("The spawn location\nlocation=\"minecraft:world,0,64,0,0,0\"")
         private String location = "";
+
+    }
+
+    @Getter
+    @Setter
+    @Accessors(fluent = true)
+    @ConfigSerializable
+    public static class TeleportConfig {
+
+        @Comment("Allow movement while a teleport is pending")
+        private boolean allowMovement = true;
+
+        @Comment("The duration of a player teleport in seconds")
+        private int duration = 5;
 
     }
 

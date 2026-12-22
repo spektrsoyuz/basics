@@ -10,8 +10,12 @@ import com.spektrsoyuz.configadapter.locale.Messages;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
+import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
+import org.bukkit.World;
 
 import java.util.Locale;
+import java.util.Optional;
 
 /**
  * Manager class for config files.
@@ -40,6 +44,63 @@ public final class ConfigManager {
         this.messages.addPlaceholder(Placeholder.parsed("prefix", this.primaryConfig.prefix()));
         this.messages.addLocale(Locale.US);
         this.messages.addLocale(Locale.GERMANY);
+    }
+
+    // Returns the spawn location as a Bukkit Location
+    public Optional<Location> getSpawnLocation() {
+        final String locationString = this.primaryConfig.spawn().location();
+
+        // Check if spawn string exists
+        if (locationString != null && !(locationString.isEmpty())) {
+            final String[] args = locationString.split(",");
+
+            if (args.length < 6) {
+                // Invalid location string
+                return Optional.empty();
+            }
+
+            final World world = this.getWorld(args[0]);
+
+            if (world == null) {
+                // Invalid world
+                return Optional.empty();
+            }
+
+            // Return the location
+            return Optional.of(new Location(
+                    world,
+                    Double.parseDouble(args[1]),
+                    Double.parseDouble(args[2]),
+                    Double.parseDouble(args[3]),
+                    Float.parseFloat(args[4]),
+                    Float.parseFloat(args[5])
+            ));
+        }
+
+        return Optional.empty();
+    }
+
+    // Sets the spawn location
+    public void setSpawnLocation(final Location location) {
+        final String locationString = String.format(
+                "%s,%s,%s,%s,%s,%s",
+                location.getWorld().getKey(), location.x(), location.y(), location.z(), location.getYaw(), location.getPitch()
+        );
+
+        this.primaryConfig.spawn().location(locationString);
+        this.primaryConfig.save();
+    }
+
+    // Returns a World from a string
+    private World getWorld(final String worldString) {
+        final NamespacedKey worldKey = NamespacedKey.fromString(worldString);
+
+        if (worldKey != null) {
+            // Lookup world via NamespacedKey
+            return this.plugin.getServer().getWorld(worldKey);
+        }
+
+        return null;
     }
 
 }

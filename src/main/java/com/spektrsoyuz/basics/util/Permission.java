@@ -40,7 +40,17 @@ public enum Permission {
     COMMAND_PING_OTHER("basics.command.ping.other"),
     COMMAND_PING("basics.command.ping"),
     COMMAND_SPEED("basics.command.speed"),
-    COMMAND_TOP("basics.command.top");
+    COMMAND_TOP("basics.command.top"),
+
+    // Spawn command permissions
+    COMMAND_SPAWN_SET("basics.command.spawn.set"),
+    COMMAND_SPAWN("basics.command.spawn"),
+
+    // Teleport command permissions
+    COMMAND_TELEPORT_ALL("basics.command.teleport.all"),
+    COMMAND_TELEPORT_BYPASS("basics.command.teleport.bypass"),
+    COMMAND_TELEPORT_HERE("basics.command.teleport.here"),
+    COMMAND_TELEPORT("basics.command.teleport");
 
     final String node;
 

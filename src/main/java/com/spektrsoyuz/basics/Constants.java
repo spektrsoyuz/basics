@@ -3,6 +3,10 @@
  */
 package com.spektrsoyuz.basics;
 
+import io.papermc.paper.util.Tick;
+
+import java.time.Duration;
+
 /**
  * Class for plugin-wide constants.
  *
@@ -12,6 +16,9 @@ public final class Constants {
 
     // Config paths
     public static final String CONFIG_PRIMARY = "config.conf";
+
+    // Ticks
+    public static final long _1S = Tick.tick().fromDuration(Duration.ofSeconds(1));
 
     // Constructor
     private Constants() {

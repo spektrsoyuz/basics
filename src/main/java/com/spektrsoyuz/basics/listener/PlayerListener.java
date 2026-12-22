@@ -64,6 +64,10 @@ public final class PlayerListener implements Listener {
             event.quitMessage(null);
             this.broadcastPlayerMessage("server.player.quit-message", player);
         }
+
+        // Cancel any ongoing teleport tasks
+        this.plugin.getPlayerManager().cancelTeleport(player.getUniqueId());
+        this.plugin.getPlayerManager().removeLocation(player.getUniqueId());
     }
 
     // Sends a player message to all audiences
