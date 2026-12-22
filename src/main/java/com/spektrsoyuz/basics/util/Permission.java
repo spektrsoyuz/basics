@@ -12,6 +12,18 @@ import org.bukkit.permissions.Permissible;
  */
 public enum Permission {
 
+    // Inventory command permissions
+    COMMAND_ANVIL("basics.command.anvil"),
+    COMMAND_CARTOGRAPHY_TABLE("basics.command.cartography-table"),
+    COMMAND_ENCHANTING_TABLE("basics.command.enchanting-table"),
+    COMMAND_ENDER_CHEST("basics.command.ender-chest"),
+    COMMAND_GRINDSTONE("basics.command.grindstone"),
+    COMMAND_LOOM("basics.command.loom"),
+    COMMAND_SMITHING_TABLE("basics.command.smithing-table"),
+    COMMAND_STONECUTTER("basics.command.stonecutter"),
+    COMMAND_TRASH("basics.command.trash"),
+    COMMAND_WORKBENCH("basics.command.workbench"),
+
     // Item command permissions
     COMMAND_ENCHANT("basics.command.enchant"),
     COMMAND_ITEM("basics.command.item"),
@@ -23,6 +35,7 @@ public enum Permission {
     COMMAND_UNENCHANT("basics.command.unenchant"),
 
     // Player command permissions
+    COMMAND_BACK("basics.command.back"),
     COMMAND_FEED_OTHER("basics.command.feed.other"),
     COMMAND_FEED("basics.command.feed"),
     COMMAND_FLY_OTHER("basics.command.fly.other"),
@@ -40,7 +53,20 @@ public enum Permission {
     COMMAND_PING_OTHER("basics.command.ping.other"),
     COMMAND_PING("basics.command.ping"),
     COMMAND_SPEED("basics.command.speed"),
-    COMMAND_TOP("basics.command.top");
+    COMMAND_TOP("basics.command.top"),
+
+    // Spawn command permissions
+    COMMAND_SPAWN_SET("basics.command.spawn.set"),
+    COMMAND_SPAWN("basics.command.spawn"),
+
+    // Teleport command permissions
+    COMMAND_TELEPORT_ALL("basics.command.teleport.all"),
+    COMMAND_TELEPORT_BYPASS("basics.command.teleport.bypass"),
+    COMMAND_TELEPORT_HERE("basics.command.teleport.here"),
+    COMMAND_TELEPORT("basics.command.teleport"),
+
+    // Misc permissions
+    MISC_SIGN_COLOR("basics.misc.sign-color");
 
     final String node;
 

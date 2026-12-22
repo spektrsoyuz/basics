@@ -61,7 +61,7 @@ public final class PingCommand {
     // Executes the command for a target
     private int executeOther(final CommandContext<CommandSourceStack> ctx) {
         final CommandSender sender = ctx.getSource().getSender();
-        final Locale senderLocale = CommandUtils.resolveLocale(sender);
+        final Locale senderLocale = CommandUtils.resolveLocale(this.plugin, sender);
 
         // Resolve target player
         final Player target = CommandUtils.getPlayerTarget(this.plugin, ctx, senderLocale, "player");
@@ -77,7 +77,7 @@ public final class PingCommand {
                         final Player target,
                         final boolean self) {
         final String ping = String.valueOf(target.getPing());
-        final Locale locale = CommandUtils.resolveLocale(sender);
+        final Locale locale = CommandUtils.resolveLocale(this.plugin, sender);
 
         if (self) {
             // Send message to sender

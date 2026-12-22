@@ -10,6 +10,8 @@ import lombok.experimental.Accessors;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
+import java.util.Locale;
+
 /**
  * Config class for the primary config.
  *
@@ -24,6 +26,9 @@ public class PrimaryConfig extends Config {
     @Comment("Enable debug mode")
     private boolean debug = false;
 
+    @Comment("Default locale for localized messages")
+    private String locale = "en-US";
+
     @Comment("Command prefix for localized messages")
     private String prefix = "<color:#f6bd60>Basics</color> <white>»</white>";
 
@@ -37,6 +42,17 @@ public class PrimaryConfig extends Config {
     private ServerConfig server = new ServerConfig();
 
     private SpawnConfig spawn = new SpawnConfig();
+
+    private TeleportConfig teleport = new TeleportConfig();
+
+    /**
+     * Returns the default locale for localized messages.
+     *
+     * @return A {@link Locale} representing the default locale
+     */
+    public Locale getDefaultLocale() {
+        return Locale.forLanguageTag(this.locale);
+    }
 
     @Getter
     @Setter
@@ -132,8 +148,25 @@ public class PrimaryConfig extends Config {
         @Comment("Teleports the player to spawn on respawn")
         private boolean teleportOnRespawn = false;
 
+        @Comment("Ignores the player's respawn location")
+        private boolean ignoreRespawnLocation = false;
+
         @Comment("The spawn location\nlocation=\"minecraft:world,0,64,0,0,0\"")
         private String location = "";
+
+    }
+
+    @Getter
+    @Setter
+    @Accessors(fluent = true)
+    @ConfigSerializable
+    public static class TeleportConfig {
+
+        @Comment("Allow movement while a teleport is pending")
+        private boolean allowMovement = true;
+
+        @Comment("The duration of a player teleport in seconds")
+        private int duration = 5;
 
     }
 

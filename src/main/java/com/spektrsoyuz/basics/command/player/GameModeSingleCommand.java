@@ -60,7 +60,7 @@ public final class GameModeSingleCommand {
     // Executes the command for a target player
     private int executeOther(final CommandContext<CommandSourceStack> ctx) {
         final CommandSender sender = ctx.getSource().getSender();
-        final Locale senderLocale = CommandUtils.resolveLocale(sender);
+        final Locale senderLocale = CommandUtils.resolveLocale(this.plugin, sender);
 
         final Player targetPlayer = CommandUtils.getPlayerTarget(this.plugin, ctx, senderLocale, "player");
         if (targetPlayer == null) return 0;
