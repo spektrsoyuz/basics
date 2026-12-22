@@ -21,7 +21,7 @@ import java.util.Locale;
 @Setter
 @Accessors(fluent = true)
 @ConfigSerializable
-public class PrimaryConfig extends Config {
+public final class PrimaryConfig extends Config {
 
     @Comment("Enable debug mode")
     private boolean debug = false;

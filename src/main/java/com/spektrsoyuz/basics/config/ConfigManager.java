@@ -125,11 +125,15 @@ public final class ConfigManager {
 
         this.serverLinksConfig.serverLinks().values().forEach(serverLink -> {
             // Create the server link
-            final Component name = FormatUtils.UNRESTRICTED.deserialize(serverLink.name());
             final URI uri = URI.create(serverLink.url());
 
             // Add the server link
-            serverLinks.addLink(name, uri);
+            if (serverLink.type() != null) {
+                serverLinks.addLink(serverLink.type(), uri);
+            } else {
+                final Component name = FormatUtils.UNRESTRICTED.deserialize(serverLink.name());
+                serverLinks.addLink(name, uri);
+            }
         });
     }
 
