@@ -51,7 +51,10 @@ public enum Permission {
     COMMAND_TELEPORT_ALL("basics.command.teleport.all"),
     COMMAND_TELEPORT_BYPASS("basics.command.teleport.bypass"),
     COMMAND_TELEPORT_HERE("basics.command.teleport.here"),
-    COMMAND_TELEPORT("basics.command.teleport");
+    COMMAND_TELEPORT("basics.command.teleport"),
+
+    // Misc permissions
+    MISC_SIGN_COLOR("basics.misc.sign-color");
 
     final String node;
 

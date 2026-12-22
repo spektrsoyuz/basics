@@ -10,11 +10,14 @@ import io.papermc.paper.event.player.AsyncPlayerSpawnLocationEvent;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.SignChangeEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
@@ -145,6 +148,34 @@ public final class PlayerListener implements Listener {
         if (Permission.COMMAND_BACK.has(player)) {
             this.plugin.getPlayerManager().addLocation(player.getUniqueId(), player.getLocation());
         }
+    }
+
+    // Called when a sign is modified by a player
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onSignEdit(final SignChangeEvent event) {
+        final Player player = event.getPlayer();
+
+        if (!(Permission.MISC_SIGN_COLOR.has(player))) {
+            // Player does not have permission to format signs
+            return;
+        }
+
+        for (int i = 0; i < event.lines().size(); i++) {
+            final String lineString = this.getLineString(event.line(i));
+
+            // Parse string into component using legacy serializer
+            final Component component = LegacyComponentSerializer.legacyAmpersand().deserialize(lineString);
+
+            // Set the parsed component to the sign line
+            event.line(i, component);
+        }
+    }
+
+    // Serializes a Component into a plain string
+    private String getLineString(final Component component) {
+        if (component == null) return "";
+
+        return PlainTextComponentSerializer.plainText().serialize(component);
     }
 
     // Sends a player message to all audiences
