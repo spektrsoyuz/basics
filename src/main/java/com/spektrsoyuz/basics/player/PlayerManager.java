@@ -170,6 +170,12 @@ public final class PlayerManager {
         this.teleports.remove(playerId);
     }
 
+    // Adds a player previous location
+    public void addLocation(final UUID playerId,
+                            final Location location) {
+        this.locations.put(playerId, location);
+    }
+
     // Cancels a player previous location
     public void removeLocation(final UUID playerId) {
         this.locations.remove(playerId);

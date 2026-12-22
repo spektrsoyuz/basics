@@ -148,6 +148,9 @@ public class PrimaryConfig extends Config {
         @Comment("Teleports the player to spawn on respawn")
         private boolean teleportOnRespawn = false;
 
+        @Comment("Ignores the player's respawn location")
+        private boolean ignoreRespawnLocation = false;
+
         @Comment("The spawn location\nlocation=\"minecraft:world,0,64,0,0,0\"")
         private String location = "";
 

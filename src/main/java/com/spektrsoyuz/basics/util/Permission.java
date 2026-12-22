@@ -23,6 +23,7 @@ public enum Permission {
     COMMAND_UNENCHANT("basics.command.unenchant"),
 
     // Player command permissions
+    COMMAND_BACK("basics.command.back"),
     COMMAND_FEED_OTHER("basics.command.feed.other"),
     COMMAND_FEED("basics.command.feed"),
     COMMAND_FLY_OTHER("basics.command.fly.other"),
