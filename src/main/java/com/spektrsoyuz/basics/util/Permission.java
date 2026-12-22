@@ -12,6 +12,18 @@ import org.bukkit.permissions.Permissible;
  */
 public enum Permission {
 
+    // Inventory command permissions
+    COMMAND_ANVIL("basics.command.anvil"),
+    COMMAND_CARTOGRAPHY_TABLE("basics.command.cartography-table"),
+    COMMAND_ENCHANTING_TABLE("basics.command.enchanting-table"),
+    COMMAND_ENDER_CHEST("basics.command.ender-chest"),
+    COMMAND_GRINDSTONE("basics.command.grindstone"),
+    COMMAND_LOOM("basics.command.loom"),
+    COMMAND_SMITHING_TABLE("basics.command.smithing-table"),
+    COMMAND_STONECUTTER("basics.command.stonecutter"),
+    COMMAND_TRASH("basics.command.trash"),
+    COMMAND_WORKBENCH("basics.command.workbench"),
+
     // Item command permissions
     COMMAND_ENCHANT("basics.command.enchant"),
     COMMAND_ITEM("basics.command.item"),

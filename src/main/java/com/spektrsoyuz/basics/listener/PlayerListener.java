@@ -86,17 +86,19 @@ public final class PlayerListener implements Listener {
     public void onSpawnLocation(final AsyncPlayerSpawnLocationEvent event) {
         final Optional<Location> spawnLocation = this.plugin.getConfigManager().getSpawnLocation();
 
-        spawnLocation.ifPresent(location -> {
-            final var spawnConfig = this.plugin.getConfigManager().getPrimaryConfig().spawn();
+        if (this.plugin.getConfigManager().getPrimaryConfig().spawn().enabled()) {
+            spawnLocation.ifPresent(location -> {
+                final var spawnConfig = this.plugin.getConfigManager().getPrimaryConfig().spawn();
 
-            final boolean teleport = (spawnConfig.teleportOnFirstJoin() && event.isNewPlayer())
-                    || (spawnConfig.teleportOnJoin());
+                final boolean teleport = (spawnConfig.teleportOnFirstJoin() && event.isNewPlayer())
+                        || (spawnConfig.teleportOnJoin());
 
-            if (teleport) {
-                // Teleport the player to the spawn location
-                event.setSpawnLocation(location);
-            }
-        });
+                if (teleport) {
+                    // Teleport the player to the spawn location
+                    event.setSpawnLocation(location);
+                }
+            });
+        }
     }
 
     // Called when a player respawns
@@ -106,15 +108,17 @@ public final class PlayerListener implements Listener {
 
         final Optional<Location> spawnLocation = this.plugin.getConfigManager().getSpawnLocation();
 
-        spawnLocation.ifPresent(location -> {
-            final var spawnConfig = this.plugin.getConfigManager().getPrimaryConfig().spawn();
+        if (this.plugin.getConfigManager().getPrimaryConfig().spawn().enabled()) {
+            spawnLocation.ifPresent(location -> {
+                final var spawnConfig = this.plugin.getConfigManager().getPrimaryConfig().spawn();
 
-            if (!(spawnConfig.teleportOnRespawn())) return;
-            if (!(spawnConfig.ignoreRespawnLocation()) && (event.isAnchorSpawn() || event.isBedSpawn())) return;
+                if (!(spawnConfig.teleportOnRespawn())) return;
+                if (!(spawnConfig.ignoreRespawnLocation()) && (event.isAnchorSpawn() || event.isBedSpawn())) return;
 
-            // Teleport the player to the spawn location
-            event.setRespawnLocation(location);
-        });
+                // Teleport the player to the spawn location
+                event.setRespawnLocation(location);
+            });
+        }
     }
 
     // Called when a player dies
@@ -123,15 +127,17 @@ public final class PlayerListener implements Listener {
         final Player player = event.getPlayer();
         final Optional<Location> spawnLocation = this.plugin.getConfigManager().getSpawnLocation();
 
-        spawnLocation.ifPresent(location -> {
-            final var spawnConfig = this.plugin.getConfigManager().getPrimaryConfig().spawn();
+        if (this.plugin.getConfigManager().getPrimaryConfig().spawn().enabled()) {
+            spawnLocation.ifPresent(location -> {
+                final var spawnConfig = this.plugin.getConfigManager().getPrimaryConfig().spawn();
 
-            if (!(spawnConfig.teleportOnRespawn())) return;
-            if (!(spawnConfig.ignoreRespawnLocation())) return;
+                if (!(spawnConfig.teleportOnRespawn())) return;
+                if (!(spawnConfig.ignoreRespawnLocation())) return;
 
-            // Set respawn location to the spawn location
-            player.setRespawnLocation(location);
-        });
+                // Set respawn location to the spawn location
+                player.setRespawnLocation(location);
+            });
+        }
 
         // Set previous location
         if (Permission.COMMAND_BACK.has(player)) {
@@ -181,8 +187,6 @@ public final class PlayerListener implements Listener {
     // Sends a player message to all audiences
     private void broadcastPlayerMessage(final String translationKey,
                                         final Player player) {
-
-
         this.plugin.getServer().forEachAudience(audience -> {
             final Locale locale = audience instanceof Player audiencePlayer
                     ? audiencePlayer.locale()
