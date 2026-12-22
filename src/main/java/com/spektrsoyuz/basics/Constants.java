@@ -16,6 +16,7 @@ public final class Constants {
 
     // Config paths
     public static final String CONFIG_PRIMARY = "config.conf";
+    public static final String CONFIG_SERVER_LINKS = "server-links.conf";
 
     // Ticks
     public static final long _1S = Tick.tick().fromDuration(Duration.ofSeconds(1));
