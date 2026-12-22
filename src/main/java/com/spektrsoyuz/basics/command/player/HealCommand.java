@@ -75,11 +75,11 @@ public final class HealCommand {
             healed += this.execute(sender, target);
         }
 
+        // Send message to sender
         final String translationKey = healed == 1
                 ? "command.player.heal.other"
                 : "command.player.heal.multiple";
 
-        // Send message to sender
         sender.sendMessage(this.plugin.getConfigManager().getMessages().getComponent(
                 CommandUtils.resolveLocale(this.plugin, sender),
                 translationKey,
