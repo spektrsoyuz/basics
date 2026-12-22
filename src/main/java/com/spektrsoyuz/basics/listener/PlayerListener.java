@@ -4,7 +4,6 @@
 package com.spektrsoyuz.basics.listener;
 
 import com.spektrsoyuz.basics.BasicsPlugin;
-import com.spektrsoyuz.basics.Constants;
 import com.spektrsoyuz.basics.util.FormatUtils;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.Component;
@@ -75,7 +74,7 @@ public final class PlayerListener implements Listener {
         this.plugin.getServer().forEachAudience(audience -> {
             final Locale locale = audience instanceof Player audiencePlayer
                     ? audiencePlayer.locale()
-                    : Constants.DEFAULT_LOCALE;
+                    : this.plugin.getConfigManager().getPrimaryConfig().getDefaultLocale();
 
             final Component message = this.plugin.getConfigManager().getMessages().getComponent(
                     locale,

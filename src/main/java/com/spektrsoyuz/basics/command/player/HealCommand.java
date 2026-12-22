@@ -62,7 +62,7 @@ public final class HealCommand {
     // Executes the command for a target
     private int executeOther(final CommandContext<CommandSourceStack> ctx) {
         final CommandSender sender = ctx.getSource().getSender();
-        final Locale senderLocale = CommandUtils.resolveLocale(sender);
+        final Locale senderLocale = CommandUtils.resolveLocale(this.plugin, sender);
 
         // Resolve target player
         final Player target = CommandUtils.getPlayerTarget(this.plugin, ctx, senderLocale, "player");
@@ -94,7 +94,7 @@ public final class HealCommand {
         if (!(sender.equals(target))) {
             // Send message to sender
             sender.sendMessage(this.plugin.getConfigManager().getMessages().getComponent(
-                    CommandUtils.resolveLocale(sender),
+                    CommandUtils.resolveLocale(this.plugin, sender),
                     "command.player.heal.other",
                     FormatUtils.UNRESTRICTED,
                     Placeholder.parsed("player", target.getName())

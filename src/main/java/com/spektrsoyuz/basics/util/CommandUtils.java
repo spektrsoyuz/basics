@@ -5,7 +5,6 @@ package com.spektrsoyuz.basics.util;
 
 import com.mojang.brigadier.context.CommandContext;
 import com.spektrsoyuz.basics.BasicsPlugin;
-import com.spektrsoyuz.basics.Constants;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.registry.RegistryAccess;
 import io.papermc.paper.registry.TypedKey;
@@ -27,10 +26,11 @@ import java.util.Locale;
 public final class CommandUtils {
 
     // Resolves the locale for a sender
-    public static Locale resolveLocale(final CommandSender sender) {
+    public static Locale resolveLocale(final BasicsPlugin plugin,
+                                       final CommandSender sender) {
         return sender instanceof Player player
                 ? player.locale()
-                : Constants.DEFAULT_LOCALE;
+                : plugin.getConfigManager().getPrimaryConfig().getDefaultLocale();
     }
 
     // Returns a Player sender
@@ -103,7 +103,7 @@ public final class CommandUtils {
 
         final Locale locale = sender instanceof Player player
                 ? player.locale()
-                : Constants.DEFAULT_LOCALE;
+                : plugin.getConfigManager().getPrimaryConfig().getDefaultLocale();
 
         // Check if enchantment is valid
         final TypedKey<@NotNull Enchantment> key = ctx.getArgument("enchantment", TypedKey.class);
