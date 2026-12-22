@@ -5,11 +5,10 @@ package com.spektrsoyuz.basics.command;
 
 import com.spektrsoyuz.basics.BasicsPlugin;
 import com.spektrsoyuz.basics.command.fawe.ReplaceBlockCommand;
-import com.spektrsoyuz.basics.command.inventory.GenericInventoryCommand;
+import com.spektrsoyuz.basics.command.inventory.*;
 import com.spektrsoyuz.basics.command.item.*;
 import com.spektrsoyuz.basics.command.player.*;
-import com.spektrsoyuz.basics.command.spawn.SetSpawnCommand;
-import com.spektrsoyuz.basics.command.spawn.SpawnCommand;
+import com.spektrsoyuz.basics.command.spawn.*;
 import com.spektrsoyuz.basics.util.Permission;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
@@ -111,6 +110,9 @@ public final class CommandManager {
                 Permission.COMMAND_WORKBENCH,
                 List.of("crafting-table", "crafting")
         ).register(registrar);
+
+        new EnderChestCommand(this.plugin).register(registrar);
+        new TrashCommand(this.plugin).register(registrar);
     }
 
     // Registers item commands

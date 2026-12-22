@@ -1,3 +1,6 @@
+/**
+ * Copyright (c) 2026 SpektrSoyuz. All rights reserved.
+ */
 package com.spektrsoyuz.basics.command.fawe;
 
 import com.sk89q.worldedit.extent.Extent;
