@@ -1,10 +1,10 @@
 /**
  * Copyright (c) 2026 SpektrSoyuz All rights reserved.
  */
-package com.spektrsoyuz.basics.controller;
+package com.spektrsoyuz.basics.player;
 
 import com.spektrsoyuz.basics.BasicsPlugin;
-import com.spektrsoyuz.basics.utils.FormatUtils;
+import com.spektrsoyuz.basics.util.FormatUtils;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
@@ -15,12 +15,12 @@ import org.bukkit.entity.Player;
 import java.util.Locale;
 
 /**
- * Controller class for players.
+ * Manager class for players.
  *
  * @since 1.0.0
  */
 @RequiredArgsConstructor
-public final class PlayerController {
+public final class PlayerManager {
 
     private final BasicsPlugin plugin;
 
@@ -40,7 +40,7 @@ public final class PlayerController {
         player.setGameMode(gameMode);
 
         // Send result message to player
-        player.sendMessage(this.plugin.getConfigController().getMessages().getComponent(
+        player.sendMessage(this.plugin.getConfigManager().getMessages().getComponent(
                 player.locale(),
                 "command.player.gamemode.self",
                 FormatUtils.UNRESTRICTED,
@@ -49,7 +49,7 @@ public final class PlayerController {
 
         if (!(sender.equals(player))) {
             // Send result message to sender
-            sender.sendMessage(this.plugin.getConfigController().getMessages().getComponent(
+            sender.sendMessage(this.plugin.getConfigManager().getMessages().getComponent(
                     senderLocale,
                     "command.player.gamemode.other",
                     FormatUtils.UNRESTRICTED,

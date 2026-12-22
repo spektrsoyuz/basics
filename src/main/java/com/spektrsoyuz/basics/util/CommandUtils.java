@@ -1,15 +1,21 @@
 /**
  * Copyright (c) 2026 SpektrSoyuz. All rights reserved.
  */
-package com.spektrsoyuz.basics.utils;
+package com.spektrsoyuz.basics.util;
 
 import com.mojang.brigadier.context.CommandContext;
 import com.spektrsoyuz.basics.BasicsPlugin;
 import com.spektrsoyuz.basics.Constants;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
+import io.papermc.paper.registry.RegistryAccess;
+import io.papermc.paper.registry.TypedKey;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.command.CommandSender;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Locale;
 
@@ -35,7 +41,7 @@ public final class CommandUtils {
         // Verify the sender is a player
         if (!(sender instanceof Player player)) {
             // Send error message
-            sender.sendMessage(plugin.getConfigController().getMessages().getComponent(
+            sender.sendMessage(plugin.getConfigManager().getMessages().getComponent(
                     "error.command.sender-not-player",
                     FormatUtils.UNRESTRICTED
             ));
@@ -58,7 +64,7 @@ public final class CommandUtils {
         // Check if player is online
         if (targetPlayer == null) {
             // Send error message
-            sender.sendMessage(plugin.getConfigController().getMessages().getComponent(
+            sender.sendMessage(plugin.getConfigManager().getMessages().getComponent(
                     locale,
                     "error.command.player-not-found",
                     FormatUtils.UNRESTRICTED
@@ -77,7 +83,7 @@ public final class CommandUtils {
         // Verify the player is holding an item
         if (itemStack.getType().isAir()) {
             // Send error message
-            player.sendMessage(plugin.getConfigController().getMessages().getComponent(
+            player.sendMessage(plugin.getConfigManager().getMessages().getComponent(
                     player.locale(),
                     "error.command.no-item-main-hand",
                     FormatUtils.UNRESTRICTED
@@ -86,6 +92,37 @@ public final class CommandUtils {
         }
 
         return itemStack;
+    }
+
+    // Returns an Enchantment from a command argument
+    @SuppressWarnings("unchecked")
+    public static Enchantment getEnchantment(final BasicsPlugin plugin,
+                                             final ItemStack itemStack,
+                                             final CommandContext<CommandSourceStack> ctx) {
+        final CommandSender sender = ctx.getSource().getSender();
+
+        final Locale locale = sender instanceof Player player
+                ? player.locale()
+                : Constants.DEFAULT_LOCALE;
+
+        // Check if enchantment is valid
+        final TypedKey<@NotNull Enchantment> key = ctx.getArgument("enchantment", TypedKey.class);
+        final Enchantment enchantment = RegistryAccess.registryAccess().getRegistry(key.registryKey()).get(key);
+
+        if (enchantment == null) {
+            // Enchantment is invalid
+            sender.sendMessage(plugin.getConfigManager().getMessages().getComponent(
+                    locale,
+                    "error.command.invalid-enchantment",
+                    FormatUtils.UNRESTRICTED,
+                    Placeholder.component("item", Component.translatable(itemStack)
+                            .hoverEvent(itemStack.asHoverEvent(s -> s)))
+            ));
+
+            return null;
+        }
+
+        return enchantment;
     }
 
 }

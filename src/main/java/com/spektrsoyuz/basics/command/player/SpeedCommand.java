@@ -7,9 +7,9 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.spektrsoyuz.basics.BasicsPlugin;
-import com.spektrsoyuz.basics.model.Permission;
-import com.spektrsoyuz.basics.utils.CommandUtils;
-import com.spektrsoyuz.basics.utils.FormatUtils;
+import com.spektrsoyuz.basics.util.Permission;
+import com.spektrsoyuz.basics.util.CommandUtils;
+import com.spektrsoyuz.basics.util.FormatUtils;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import lombok.RequiredArgsConstructor;
@@ -55,7 +55,7 @@ public final class SpeedCommand {
             // Set flight speed
             player.setFlySpeed((float) (value / 10));
 
-            player.sendMessage(this.plugin.getConfigController().getMessages().getComponent(
+            player.sendMessage(this.plugin.getConfigManager().getMessages().getComponent(
                     player.locale(),
                     "command.player.speed.fly",
                     FormatUtils.UNRESTRICTED,
@@ -66,7 +66,7 @@ public final class SpeedCommand {
             final double newValue = scaleValue(value);
             player.setWalkSpeed((float) newValue);
 
-            player.sendMessage(this.plugin.getConfigController().getMessages().getComponent(
+            player.sendMessage(this.plugin.getConfigManager().getMessages().getComponent(
                     player.locale(),
                     "command.player.speed.walk",
                     FormatUtils.UNRESTRICTED,
@@ -87,7 +87,7 @@ public final class SpeedCommand {
             // Reset flight speed
             player.setFlySpeed(0.1f);
 
-            player.sendMessage(this.plugin.getConfigController().getMessages().getComponent(
+            player.sendMessage(this.plugin.getConfigManager().getMessages().getComponent(
                     player.locale(),
                     "command.player.speed.fly-reset",
                     FormatUtils.UNRESTRICTED
@@ -96,7 +96,7 @@ public final class SpeedCommand {
             // Reset walk speed
             player.setWalkSpeed(0.2f);
 
-            player.sendMessage(this.plugin.getConfigController().getMessages().getComponent(
+            player.sendMessage(this.plugin.getConfigManager().getMessages().getComponent(
                     player.locale(),
                     "command.player.speed.walk-reset",
                     FormatUtils.UNRESTRICTED

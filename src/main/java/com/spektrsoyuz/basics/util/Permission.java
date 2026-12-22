@@ -1,7 +1,7 @@
 /**
  * Copyright (c) 2026 SpektrSoyuz. All rights reserved.
  */
-package com.spektrsoyuz.basics.model;
+package com.spektrsoyuz.basics.util;
 
 import org.bukkit.permissions.Permissible;
 
@@ -12,7 +12,17 @@ import org.bukkit.permissions.Permissible;
  */
 public enum Permission {
 
-    // Command permissions
+    // Item command permissions
+    COMMAND_ENCHANT("basics.command.enchant"),
+    COMMAND_ITEM("basics.command.item"),
+    COMMAND_PLAYER_HEAD("basics.command.player-head"),
+    COMMAND_RECOLOR("basics.command.recolor"),
+    COMMAND_RENAME("basics.command.rename"),
+    COMMAND_REPAIR("basics.command.repair"),
+    COMMAND_UNBREAKABLE("basics.command.unbreakable"),
+    COMMAND_UNENCHANT("basics.command.unenchant"),
+
+    // Player command permissions
     COMMAND_FEED_OTHER("basics.command.feed.other"),
     COMMAND_FEED("basics.command.feed"),
     COMMAND_FLY_OTHER("basics.command.fly.other"),

@@ -1,12 +1,11 @@
 /**
  * Copyright (c) 2026 SpektrSoyuz. All rights reserved.
  */
-package com.spektrsoyuz.basics.controller;
+package com.spektrsoyuz.basics.config;
 
 import com.spektrsoyuz.basics.BasicsPlugin;
 import com.spektrsoyuz.basics.Constants;
-import com.spektrsoyuz.basics.model.config.PrimaryConfig;
-import com.spektrsoyuz.configadapter.config.ConfigManager;
+import com.spektrsoyuz.configadapter.config.ConfigFactory;
 import com.spektrsoyuz.configadapter.locale.Messages;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -15,12 +14,12 @@ import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import java.util.Locale;
 
 /**
- * Controller class for config files.
+ * Manager class for config files.
  *
  * @since 1.0.0
  */
 @RequiredArgsConstructor
-public final class ConfigController {
+public final class ConfigManager {
 
     private final BasicsPlugin plugin;
 
@@ -30,9 +29,9 @@ public final class ConfigController {
     @Getter
     private Messages messages;
 
-    // Initializes the controller
+    // Initializes the manager
     public void init() {
-        this.primaryConfig = ConfigManager.create(this.plugin, Constants.CONFIG_PRIMARY, PrimaryConfig.class, config -> {
+        this.primaryConfig = ConfigFactory.create(this.plugin, Constants.CONFIG_PRIMARY, PrimaryConfig.class, config -> {
             config.saveDefaults();
             config.load();
         });

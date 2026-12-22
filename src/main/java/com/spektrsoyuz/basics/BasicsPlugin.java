@@ -3,10 +3,12 @@
  */
 package com.spektrsoyuz.basics;
 
+import com.spektrsoyuz.basics.command.item.*;
 import com.spektrsoyuz.basics.command.player.*;
-import com.spektrsoyuz.basics.controller.*;
+import com.spektrsoyuz.basics.config.ConfigManager;
+import com.spektrsoyuz.basics.player.*;
 import com.spektrsoyuz.basics.listener.PlayerListener;
-import com.spektrsoyuz.basics.model.Permission;
+import com.spektrsoyuz.basics.util.Permission;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import lombok.Getter;
@@ -21,14 +23,14 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class BasicsPlugin extends JavaPlugin {
 
     @Getter
-    private final ConfigController configController = new ConfigController(this);
+    private final ConfigManager configManager = new ConfigManager(this);
     @Getter
-    private final PlayerController playerController = new PlayerController(this);
+    private final PlayerManager playerManager = new PlayerManager(this);
 
     // Called when this plugin is enabled
     @Override
     public void onEnable() {
-        this.configController.init();
+        this.configManager.init();
 
         this.registerCommands();
         this.registerListeners();
@@ -44,6 +46,16 @@ public final class BasicsPlugin extends JavaPlugin {
     private void registerCommands() {
         this.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
             final Commands registrar = event.registrar();
+
+            // Item commands
+            new EnchantCommand(this).register(registrar);
+            new ItemCommand(this).register(registrar);
+            new PlayerHeadCommand(this).register(registrar);
+            new RecolorCommand(this).register(registrar);
+            new RenameCommand(this).register(registrar);
+            new RepairCommand(this).register(registrar);
+            new UnbreakableCommand(this).register(registrar);
+            new UnenchantCommand(this).register(registrar);
 
             // Player commands
             new FeedCommand(this).register(registrar);
