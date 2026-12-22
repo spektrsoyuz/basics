@@ -52,7 +52,7 @@ public final class ConfigManager {
             config.load();
         });
 
-        this.messages = new Messages(this.plugin);
+        this.messages = new Messages(this.plugin, this.primaryConfig.getDefaultLocale());
         this.messages.addPlaceholder(Placeholder.parsed("prefix", this.primaryConfig.prefix()));
         this.messages.addLocale(Locale.US);
         this.messages.addLocale(Locale.GERMANY);

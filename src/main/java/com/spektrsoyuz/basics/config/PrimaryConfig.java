@@ -51,7 +51,12 @@ public final class PrimaryConfig extends Config {
      * @return A {@link Locale} representing the default locale
      */
     public Locale getDefaultLocale() {
-        return Locale.forLanguageTag(this.locale);
+        try {
+            return Locale.forLanguageTag(this.locale);
+        } catch (final NullPointerException ignored) {
+            // Fallback to en-US
+            return Locale.US;
+        }
     }
 
     @Getter
