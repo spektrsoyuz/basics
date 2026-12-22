@@ -18,6 +18,7 @@ public enum Permission {
     COMMAND_RECOLOR("basics.command.recolor"),
     COMMAND_RENAME("basics.command.rename"),
     COMMAND_REPAIR("basics.command.repair"),
+    COMMAND_UNBREAKABLE("basics.command.unbreakable"),
 
     // Player command permissions
     COMMAND_FEED_OTHER("basics.command.feed.other"),

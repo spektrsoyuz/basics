@@ -53,6 +53,7 @@ public final class BasicsPlugin extends JavaPlugin {
             new RecolorCommand(this).register(registrar);
             new RenameCommand(this).register(registrar);
             new RepairCommand(this).register(registrar);
+            new UnbreakableCommand(this).register(registrar);
 
             // Player commands
             new FeedCommand(this).register(registrar);
