@@ -5,6 +5,7 @@ package com.spektrsoyuz.basics;
 
 import com.spektrsoyuz.basics.command.item.*;
 import com.spektrsoyuz.basics.command.player.*;
+import com.spektrsoyuz.basics.command.spawn.*;
 import com.spektrsoyuz.basics.config.ConfigManager;
 import com.spektrsoyuz.basics.player.*;
 import com.spektrsoyuz.basics.listener.PlayerListener;
@@ -91,6 +92,10 @@ public final class BasicsPlugin extends JavaPlugin {
             new PingCommand(this).register(registrar);
             new SpeedCommand(this).register(registrar);
             new TopCommand(this).register(registrar);
+
+            // Spawn commands
+            new SetSpawnCommand(this).register(registrar);
+            new SpawnCommand(this).register(registrar);
         });
     }
 
