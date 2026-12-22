@@ -4,15 +4,16 @@
 package com.spektrsoyuz.basics.command.player;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.spektrsoyuz.basics.BasicsPlugin;
-import com.spektrsoyuz.basics.command.suggestion.PlayerSuggestionProvider;
 import com.spektrsoyuz.basics.util.Permission;
 import com.spektrsoyuz.basics.util.CommandUtils;
 import com.spektrsoyuz.basics.util.FormatUtils;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
+import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
+import io.papermc.paper.command.brigadier.argument.resolvers.selector.PlayerSelectorArgumentResolver;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.attribute.Attribute;
@@ -20,7 +21,7 @@ import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-import java.util.Locale;
+import java.util.List;
 
 /**
  * Command class for the /heal command.
@@ -36,9 +37,8 @@ public final class HealCommand {
     public void register(final Commands registrar) {
         final var command = Commands.literal("heal")
                 .requires(s -> Permission.COMMAND_HEAL.has(s.getSender()))
-                .then(Commands.argument("player", StringArgumentType.word())
+                .then(Commands.argument("player", ArgumentTypes.players())
                         .requires(s -> Permission.COMMAND_HEAL_OTHER.has(s.getSender()))
-                        .suggests(new PlayerSuggestionProvider(this.plugin, false))
                         .executes(this::executeOther))
                 .executes(this::executeSelf)
                 .build();
@@ -56,21 +56,39 @@ public final class HealCommand {
             return 0;
         }
 
-        return this.execute(source.getSender(), player);
+        return this.execute(player, player);
     }
 
-    // Executes the command for a target
-    private int executeOther(final CommandContext<CommandSourceStack> ctx) {
+    // Executes the command for target players
+    private int executeOther(final CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         final CommandSender sender = ctx.getSource().getSender();
-        final Locale senderLocale = CommandUtils.resolveLocale(this.plugin, sender);
+        final List<Player> targets = ctx.getArgument("player", PlayerSelectorArgumentResolver.class).resolve(ctx.getSource());
 
-        // Resolve target player
-        final Player target = CommandUtils.getPlayerTarget(this.plugin, ctx, senderLocale, "player");
-        if (target == null) {
+        if (targets.isEmpty()) {
+            // No players were resolved
             return 0;
         }
 
-        return this.execute(sender, target);
+        int healed = 0;
+        for (final Player target : targets) {
+            // Execute command for each target player
+            healed += this.execute(sender, target);
+        }
+
+        final String translationKey = healed == 1
+                ? "command.player.heal.other"
+                : "command.player.heal.multiple";
+
+        // Send message to sender
+        sender.sendMessage(this.plugin.getConfigManager().getMessages().getComponent(
+                CommandUtils.resolveLocale(this.plugin, sender),
+                translationKey,
+                FormatUtils.UNRESTRICTED,
+                Placeholder.parsed("player", targets.getFirst().getName()),
+                Placeholder.parsed("count", String.valueOf(healed))
+        ));
+
+        return Command.SINGLE_SUCCESS;
     }
 
     // Helper method to execute the command
@@ -85,19 +103,11 @@ public final class HealCommand {
         target.setHealth(attribute.getValue());
 
         // Send message to target
-        target.sendMessage(this.plugin.getConfigManager().getMessages().getComponent(
-                target.locale(),
-                "command.player.heal.self",
-                FormatUtils.UNRESTRICTED
-        ));
-
-        if (!(sender.equals(target))) {
-            // Send message to sender
-            sender.sendMessage(this.plugin.getConfigManager().getMessages().getComponent(
-                    CommandUtils.resolveLocale(this.plugin, sender),
-                    "command.player.heal.other",
-                    FormatUtils.UNRESTRICTED,
-                    Placeholder.parsed("player", target.getName())
+        if (sender != target) {
+            target.sendMessage(this.plugin.getConfigManager().getMessages().getComponent(
+                    target.locale(),
+                    "command.player.heal.self",
+                    FormatUtils.UNRESTRICTED
             ));
         }
 
