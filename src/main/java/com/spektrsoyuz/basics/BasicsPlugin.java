@@ -59,6 +59,7 @@ public final class BasicsPlugin extends JavaPlugin {
             new UnenchantCommand(this).register(registrar);
 
             // Player commands
+            new BackCommand(this).register(registrar);
             new FeedCommand(this).register(registrar);
             new FlyCommand(this).register(registrar);
             new GameModeCommand(this).register(registrar);

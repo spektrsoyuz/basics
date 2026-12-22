@@ -22,6 +22,7 @@ import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
@@ -168,6 +169,11 @@ public final class PlayerManager {
     // Cancels a player teleport
     public void cancelTeleport(final UUID playerId) {
         this.teleports.remove(playerId);
+    }
+
+    // Returns a player previous location
+    public Optional<Location> getLocation(final UUID playerId) {
+        return Optional.ofNullable(this.locations.get(playerId));
     }
 
     // Adds a player previous location

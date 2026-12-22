@@ -55,7 +55,7 @@ public final class SpawnCommand {
                 this.plugin.getPlayerManager().teleportAsync(player, location, PlayerTeleportEvent.TeleportCause.COMMAND).thenAccept(success -> {
                     final String key = success
                             ? "command.spawn.spawn"
-                            : "error.teleport-cancelled";
+                            : "error.teleport.cancelled";
 
                     // Send message to player
                     player.sendMessage(this.plugin.getConfigManager().getMessages().getComponent(
