@@ -5,7 +5,7 @@ package com.spektrsoyuz.basics;
 
 import com.spektrsoyuz.basics.command.CommandManager;
 import com.spektrsoyuz.basics.config.ConfigManager;
-import com.spektrsoyuz.basics.player.*;
+import com.spektrsoyuz.basics.player.PlayerManager;
 import com.spektrsoyuz.basics.listener.PlayerListener;
 import lombok.Getter;
 import org.bukkit.plugin.java.JavaPlugin;

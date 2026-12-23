@@ -1,13 +1,16 @@
 [versions]
 lombok = "9.5.0"
 plugin-yml-paper = "0.9.0"
+
 paper-api = "26.4.build.+"
-config-adapter = "1.0.2"
+config-adapter = "1.0.3"
 configurate = "4.3.0-SNAPSHOT"
 hikaricp = "7.1.0"
 jdbi = "3.54.0"
 junit-jupiter = "6.1.2"
 mockito = "5.23.0"
+
+intellectualsites-bom = "1.56"
 
 [libraries]
 paper-api = { group = "io.papermc.paper", name = "paper-api", version.ref = "paper-api" }
@@ -20,8 +23,13 @@ junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.r
 junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform-launcher" }
 mockito-core = { group = "org.mockito", name = "mockito-core", version.ref = "mockito" }
 
+intellectualsites-bom = { group = "com.intellectualsites.bom", name = "bom-newest", version.ref = "intellectualsites-bom" }
+fastasyncworldedit-core = { group = "com.fastasyncworldedit", name = "FastAsyncWorldEdit-Core" }
+fastasyncworldedit-bukkit = { group = "com.fastasyncworldedit", name = "FastAsyncWorldEdit-Bukkit" }
+
 [bundles]
 jdbi = ["jdbi3-core", "jdbi3-sqlobject"]
+fawe = ["fastasyncworldedit-core", "fastasyncworldedit-bukkit"]
 
 [plugins]
 lombok = { id = "io.freefair.lombok", version.ref = "lombok" }

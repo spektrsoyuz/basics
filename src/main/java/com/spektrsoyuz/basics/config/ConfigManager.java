@@ -5,15 +5,19 @@ package com.spektrsoyuz.basics.config;
 
 import com.spektrsoyuz.basics.BasicsPlugin;
 import com.spektrsoyuz.basics.Constants;
+import com.spektrsoyuz.basics.util.FormatUtils;
 import com.spektrsoyuz.configadapter.config.ConfigFactory;
 import com.spektrsoyuz.configadapter.locale.Messages;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
+import org.bukkit.ServerLinks;
 import org.bukkit.World;
 
+import java.net.URI;
 import java.util.Locale;
 import java.util.Optional;
 
@@ -31,6 +35,9 @@ public final class ConfigManager {
     private PrimaryConfig primaryConfig;
 
     @Getter
+    private ServerLinksConfig serverLinksConfig;
+
+    @Getter
     private Messages messages;
 
     // Initializes the manager
@@ -40,10 +47,19 @@ public final class ConfigManager {
             config.load();
         });
 
-        this.messages = new Messages(this.plugin);
+        this.serverLinksConfig = ConfigFactory.create(this.plugin, Constants.CONFIG_SERVER_LINKS, ServerLinksConfig.class, config -> {
+            config.saveDefaults();
+            config.load();
+        });
+
+        this.messages = new Messages(this.plugin, this.primaryConfig.getDefaultLocale());
         this.messages.addPlaceholder(Placeholder.parsed("prefix", this.primaryConfig.prefix()));
         this.messages.addLocale(Locale.US);
         this.messages.addLocale(Locale.GERMANY);
+
+        if (this.serverLinksConfig.enabled()) {
+            this.registerServerLinks();
+        }
     }
 
     // Returns the spawn location as a Bukkit Location
@@ -101,6 +117,24 @@ public final class ConfigManager {
         }
 
         return null;
+    }
+
+    // Registers server links
+    private void registerServerLinks() {
+        final ServerLinks serverLinks = this.plugin.getServer().getServerLinks();
+
+        this.serverLinksConfig.serverLinks().values().forEach(serverLink -> {
+            // Create the server link
+            final URI uri = URI.create(serverLink.url());
+
+            // Add the server link
+            if (serverLink.type() != null) {
+                serverLinks.addLink(serverLink.type(), uri);
+            } else {
+                final Component name = FormatUtils.UNRESTRICTED.deserialize(serverLink.name());
+                serverLinks.addLink(name, uri);
+            }
+        });
     }
 
 }

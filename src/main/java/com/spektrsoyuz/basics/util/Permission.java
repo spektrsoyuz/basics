@@ -12,6 +12,9 @@ import org.bukkit.permissions.Permissible;
  */
 public enum Permission {
 
+    // FAWE command permissions
+    COMMAND_REPLACE_BLOCK("basics.command.replace-block"),
+
     // Inventory command permissions
     COMMAND_ANVIL("basics.command.anvil"),
     COMMAND_CARTOGRAPHY_TABLE("basics.command.cartography-table"),
@@ -27,6 +30,7 @@ public enum Permission {
     // Item command permissions
     COMMAND_ENCHANT("basics.command.enchant"),
     COMMAND_ITEM("basics.command.item"),
+    COMMAND_LORE("basics.command.lore"),
     COMMAND_PLAYER_HEAD("basics.command.player-head"),
     COMMAND_RECOLOR("basics.command.recolor"),
     COMMAND_RENAME("basics.command.rename"),

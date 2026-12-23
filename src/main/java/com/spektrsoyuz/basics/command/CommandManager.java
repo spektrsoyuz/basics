@@ -4,11 +4,11 @@
 package com.spektrsoyuz.basics.command;
 
 import com.spektrsoyuz.basics.BasicsPlugin;
-import com.spektrsoyuz.basics.command.inventory.GenericInventoryCommand;
+import com.spektrsoyuz.basics.command.fawe.ReplaceBlockCommand;
+import com.spektrsoyuz.basics.command.inventory.*;
 import com.spektrsoyuz.basics.command.item.*;
 import com.spektrsoyuz.basics.command.player.*;
-import com.spektrsoyuz.basics.command.spawn.SetSpawnCommand;
-import com.spektrsoyuz.basics.command.spawn.SpawnCommand;
+import com.spektrsoyuz.basics.command.spawn.*;
 import com.spektrsoyuz.basics.util.Permission;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
@@ -32,6 +32,13 @@ public final class CommandManager {
     public void registerCommands() {
         this.plugin.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
             final Commands registrar = event.registrar();
+
+            // FAWE commands
+            if (this.plugin.getServer().getPluginManager().isPluginEnabled("FastAsyncWorldEdit")) {
+                this.plugin.getComponentLogger().info("FastAsyncWorldEdit is enabled, registering FAWE commands");
+
+                new ReplaceBlockCommand(this.plugin).register(registrar);
+            }
 
             this.registerInventoryCommands(registrar);
             this.registerItemCommands(registrar);
@@ -103,12 +110,16 @@ public final class CommandManager {
                 Permission.COMMAND_WORKBENCH,
                 List.of("crafting-table", "crafting")
         ).register(registrar);
+
+        new EnderChestCommand(this.plugin).register(registrar);
+        new TrashCommand(this.plugin).register(registrar);
     }
 
     // Registers item commands
     private void registerItemCommands(final Commands registrar) {
         new EnchantCommand(this.plugin).register(registrar);
         new ItemCommand(this.plugin).register(registrar);
+        new LoreCommand(this.plugin).register(registrar);
         new PlayerHeadCommand(this.plugin).register(registrar);
         new RecolorCommand(this.plugin).register(registrar);
         new RenameCommand(this.plugin).register(registrar);
